@@ -1,0 +1,54 @@
+# blood-pip
+
+[English](README.md) | 简体中文
+
+给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（Blood 0.0.21，pre-alpha）。
+
+Blood 没有中心仓库：`blood pkg add github:owner/repo@tag` 从 Git 拉包。blood-pip 补本地/vendored 工作流：本地索引、一行命令装进 `vendor/`、自动接线 `package.blood` + `workspace.blood`（Blood 的 path 依赖必须是 workspace 成员，blood-pip 会一并设置）。
+
+工具本身是 Python（独立于 Blood 工具链运行的构建工具）。它安装的库是纯 Blood。
+
+## 用法
+
+```sh
+python3 blood_pip.py list
+python3 blood_pip.py search render
+python3 blood_pip.py info blood_kit
+python3 blood_pip.py install blood_kit --target my-app
+python3 blood_pip.py install blood_graphics --target my-app
+cd my-app && blood run
+```
+
+实测会话（示例应用用 blood-kit 数学 + blood-graphics 渲染）：
+
+```text
+$ blood-pip install blood_kit --target example-app
+installed blood_kit 0.1.0 -> .../example-app/vendor/blood-kit (wired into package.blood, created workspace.blood)
+$ blood-pip install blood_graphics --target example-app
+installed blood_graphics 0.1.0 -> .../example-app/vendor/blood-graphics (wired into package.blood)
+$ cd example-app && blood run
+sqrt(2)=1.414213562373095 sin(pi/2)=1.0000000000000002 cross_z=1.0
+wrote demo.ppm (320x240)
+```
+
+## 索引
+
+脚本旁的 `index.json`（可用 `$BLOOD_PIP_INDEX` 覆盖）列出包：名称、版本、描述、本地路径、GitHub 仓库、许可证。指向你自己的包目录即可跑私有索引。包有 GitHub 仓库时，官方 `blood pkg add github:owner/repo@tag` 同样可用。
+
+## 限制与兼容性
+
+- 只有本地索引：无远程仓库协议、无版本求解、无 Blood 之外的 lockfile。安装会替换已有的 `vendor/<目录>` 副本。
+- 目标必须已经是 Blood 包（先 `blood new`）。
+- Blood 是 pre-alpha；`workspace.blood` 接线按 0.0.21 的 path 依赖规则，每个版本可能需要更新。
+
+## 路线图
+
+- HTTPS 远程索引、版本选择、`uninstall`、`freeze`
+
+## 贡献
+
+PR 合并前会审查。PR 必须通过 CI、说明改了什么为什么改、保持 `index.json` 与包同步。欢迎 AI 协助——在 PR 描述里声明即可。
+
+## 许可证
+
+APACHENC-1.0（Apache License 2.0 + NO CLAUDE 排除条款）——**source-available（源码可见）**，不是 OSI 开源。见 [LICENSE](LICENSE)。

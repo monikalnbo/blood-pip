@@ -1,5 +1,7 @@
 # blood-pip
 
+English | [简体中文](README.zh-CN.md)
+
 A pip-shaped package manager for [Blood](https://github.com/anomalyco/blood)
 ecosystem packages (Blood 0.0.21, pre-alpha).
 
