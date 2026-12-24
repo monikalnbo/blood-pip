@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（Blood 0.0.21，pre-alpha）。
+给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（Blood 0.0.21 / 0.0.22，pre-alpha）。
 
 Blood 没有中心仓库：`blood pkg add github:owner/repo@tag` 从 Git 拉包。blood-pip 补本地/vendored 工作流：本地索引、一行命令装进 `vendor/`、自动接线 `package.blood` + `workspace.blood`（Blood 的 path 依赖必须是 workspace 成员，blood-pip 会一并设置）。
 
@@ -40,14 +40,15 @@ wrote demo.ppm (320x240)
 作为前期启动计划的一部分，面向早期贡献者：在五个 Blood 生态包
 （blood-kit、blood-graphics、blood-net、blood-agent、blood-pip）累计
 提交三个以上 PR 的贡献者，可获得 **0.5 USD** 奖励。只有通过 CI 且
-被合并的 PR 才计入，凑数/刷量 PR 不计。领取奖励请联系维护者确认
-发放方式——请不要在 PR 或 issue 里公开支付信息。
+被合并的 PR 才计入，凑数/刷量 PR 不计。奖励由维护者 lnbo 本人
+发放，达标后联系维护者领取、私下确认发放渠道——请不要在 PR 或
+issue 里公开支付信息。
 
 ## 限制与兼容性
 
 - 只有本地索引：无远程仓库协议、无版本求解、无 Blood 之外的 lockfile。安装会替换已有的 `vendor/<目录>` 副本。
 - 目标必须已经是 Blood 包（先 `blood new`）。
-- Blood 是 pre-alpha；`workspace.blood` 接线按 0.0.21 的 path 依赖规则，每个版本可能需要更新。
+- Blood 是 pre-alpha；`workspace.blood` 接线已在 0.0.21 与 0.0.22（CI 矩阵）验证，按其 path 依赖规则，每个版本可能需要更新。
 
 ## 路线图
 
