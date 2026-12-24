@@ -3,9 +3,27 @@ on: [push, pull_request]
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        blood: ["0.0.21", "0.0.22"]
+    name: smoke (blood ${{ matrix.blood }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Install Blood ${{ matrix.blood }}
+        run: |
+          curl -fsSL -o blood.tar.gz https://github.com/anomalyco/blood/releases/download/v${{ matrix.blood }}/blood-${{ matrix.blood }}-linux-x86_64.tar.gz
+          mkdir -p "$HOME/.local/blood" && tar -xzf blood.tar.gz -C "$HOME/.local/blood"
+          echo "$HOME/.local/blood" >> "$GITHUB_PATH"
+      - run: blood --version
       - run: python3 blood_pip.py list
       - run: python3 blood_pip.py search kit
+      - name: Install blood-kit into a scratch app and test it
+        run: |
+          git clone --depth 1 https://github.com/monikalnbo/blood-kit.git ../blood-kit
+          mkdir -p /tmp/app
+          printf 'Package {\n    name: "app"\n    version: "0.1.0"\n    entry: "app.main"\n}\n' > /tmp/app/package.blood
+          python3 blood_pip.py install blood_kit --target /tmp/app
+          cd /tmp/app/vendor/blood-kit && blood test
