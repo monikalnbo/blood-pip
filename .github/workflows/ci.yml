@@ -26,4 +26,5 @@ jobs:
           mkdir -p /tmp/app
           printf 'Package {\n    name: "app"\n    version: "0.1.0"\n    entry: "app.main"\n}\n' > /tmp/app/package.blood
           python3 blood_pip.py install blood_kit --target /tmp/app
-          cd /tmp/app/vendor/blood-kit && blood test
+          printf 'namespace app\n\npub fn main() -> i64 { blood_kit.math.clamp_f(2.0, 0.0, 1.0).to_i64() }\n' > /tmp/app/main.blood
+          cd /tmp/app && blood test
