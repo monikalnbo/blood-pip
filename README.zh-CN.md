@@ -35,6 +35,14 @@ wrote demo.ppm (320x240)
 
 脚本旁的 `index.json`（可用 `$BLOOD_PIP_INDEX` 覆盖）列出包：名称、版本、描述、本地路径、GitHub 仓库、许可证。指向你自己的包目录即可跑私有索引。包有 GitHub 仓库时，官方 `blood pkg add github:owner/repo@tag` 同样可用。
 
+### 前期启动激励
+
+作为前期启动计划的一部分，面向早期贡献者：在五个 Blood 生态包
+（blood-kit、blood-graphics、blood-net、blood-agent、blood-pip）累计
+提交三个以上 PR 的贡献者，可获得 **0.5 USD** 奖励。只有通过 CI 且
+被合并的 PR 才计入，凑数/刷量 PR 不计。领取奖励请联系维护者确认
+发放方式——请不要在 PR 或 issue 里公开支付信息。
+
 ## 限制与兼容性
 
 - 只有本地索引：无远程仓库协议、无版本求解、无 Blood 之外的 lockfile。安装会替换已有的 `vendor/<目录>` 副本。

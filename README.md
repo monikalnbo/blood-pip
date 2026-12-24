@@ -46,6 +46,16 @@ license. Point it at your own folder of packages to run a private
 index. When a package has a GitHub repo, the native
 `blood pkg add github:owner/repo@tag` also works.
 
+### Early launch incentive
+
+As an early launch incentive for early contributors: anyone who submits
+more than three PRs across the five Blood ecosystem packages
+(blood-kit, blood-graphics, blood-net, blood-agent, blood-pip) will
+receive a **0.5 USD** reward. Only PRs that pass CI and are merged
+count; trivial or spam PRs do not. To claim the reward, contact the
+maintainer to arrange payout — please do not post payment details in
+PRs or issues.
+
 ## Limitations & compatibility
 
 - Local index only: no remote registry protocol, no version solving,
