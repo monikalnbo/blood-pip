@@ -14,8 +14,6 @@ jobs:
       matrix:
         blood: ["0.0.21", "0.0.22", "0.0.23"]
     name: smoke (blood ${{ matrix.blood }})
-    env:
-      BLOOD_CACHE_DIR: ${{ runner.temp }}/blood-cache-${{ matrix.blood }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +22,7 @@ jobs:
         run: python3 -m unittest -v test_blood_pip.py
       - name: Install Blood ${{ matrix.blood }}
         run: |
+          echo "BLOOD_CACHE_DIR=$RUNNER_TEMP/blood-cache-${{ matrix.blood }}" >> "$GITHUB_ENV"
           curl -fsSL -o blood.tar.gz "https://github.com/anomalyco/blood/releases/download/v${{ matrix.blood }}/blood-${{ matrix.blood }}-linux-x86_64.tar.gz"
           mkdir -p "$HOME/.local/blood" && tar -xzf blood.tar.gz -C "$HOME/.local/blood"
           echo "$HOME/.local/blood" >> "$GITHUB_PATH"
@@ -46,14 +45,13 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     name: canary (blood latest)
-    env:
-      BLOOD_CACHE_DIR: ${{ runner.temp }}/blood-cache-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Install latest Blood release
         run: |
+          echo "BLOOD_CACHE_DIR=$RUNNER_TEMP/blood-cache-latest" >> "$GITHUB_ENV"
           tag=$(curl -fsSL https://api.github.com/repos/anomalyco/blood/releases/latest | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])")
           ver="${tag#v}"
           echo "Testing upstream Blood release: $tag"

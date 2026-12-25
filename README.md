@@ -15,6 +15,19 @@ Pick the package build that matches your Blood toolchain:
 | 0.0.21 | [v0.1.0-blood0.0.21](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.21) | ✅ tested ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
 | 0.0.22 | [v0.1.0-blood0.0.22](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.22) | ✅ tested ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
 
+## Quick verification & boundary contract
+
+| Item | Value |
+|---|---|
+| **Entry point** | [`blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/blood_pip.py) (index: [`index.json`](https://github.com/monikalnbo/blood-pip/blob/main/index.json)) |
+| **Verified compiler** | Blood `0.0.21`, `0.0.22` (`0.0.23` + `latest` canary configured in CI) |
+| **One-command check** | `python3 -m unittest -v test_blood_pip.py` |
+| **Negative fixtures** | [`test_blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/test_blood_pip.py): SHA-256 mismatch rejection, tampered `vendor/` detection (`verify`), unsupported `--blood-version 0.9.99`, malformed `package.blood`, commented-out `Dep` false-positive, and missing `uninstall` |
+
+**Tool vs. Host boundary:**
+- **`blood-pip` owns:** comment/string-aware `package.blood` wiring & unwiring, `workspace.blood` bootstrapping, `blood_versions` routing (`--blood-version` or auto-detect), `vendor/` copy preserving binary assets, and `blood-pip.lock.json` tree SHA-256 digests (`verify`).
+- **Host/user MUST own:** fetching remote Git repositories (when not vendoring sibling checkouts), verifying upstream provenance/trust, and committing/pinning `blood-pip.lock.json`.
+
 
 Blood has no central registry: `blood pkg add github:owner/repo@tag`
 fetches from Git. blood-pip fills the local/vendored workflow gap —

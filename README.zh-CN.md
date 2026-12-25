@@ -14,6 +14,19 @@
 | 0.0.21 | [v0.1.0-blood0.0.21](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.21) | ✅ 已实测（[CI](https://github.com/monikalnbo/blood-pip/actions)） |
 | 0.0.22 | [v0.1.0-blood0.0.22](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.22) | ✅ 已实测（[CI](https://github.com/monikalnbo/blood-pip/actions)） |
 
+## 快速验证与宿主边界
+
+| 项目 | 说明 |
+|---|---|
+| **核心入口（Entry point）** | [`blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/blood_pip.py)（索引：[`index.json`](https://github.com/monikalnbo/blood-pip/blob/main/index.json)） |
+| **已测编译器版本** | Blood `0.0.21`、`0.0.22`（CI 已接入 `0.0.23` 与每日 `latest` canary） |
+| **一条命令验证** | `python3 -m unittest -v test_blood_pip.py` |
+| **负例测试（Negative fixtures）** | [`test_blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/test_blood_pip.py)：SHA-256 不匹配拒绝、`vendor/` 篡改检测（`verify`）、不支持的 `--blood-version 0.9.99`、损坏的 `package.blood`、注释里的 `Dep` 防误判、卸载不存在的包 |
+
+**工具与宿主边界：**
+- **`blood-pip` 负责：** 跳过字符串与注释的 `package.blood` 接线/卸载、`workspace.blood` 初始化、`blood_versions` 版本路由（`--blood-version` 或自动探测）、保留二进制资源的 `vendor/` 拷贝，以及 `blood-pip.lock.json` 目录树 SHA-256 校验（`verify`）。
+- **宿主/用户必须负责：** 非本地 sibling 目录场景下的远程 Git 拉取、上游来源可信性审计，以及将 `blood-pip.lock.json` 提交锁定。
+
 
 Blood 没有中心仓库：`blood pkg add github:owner/repo@tag` 从 Git 拉包。blood-pip 补本地/vendored 工作流：本地索引、一行命令装进 `vendor/`、自动接线 `package.blood` + `workspace.blood`（Blood 的 path 依赖必须是 workspace 成员，blood-pip 会一并设置）。
 

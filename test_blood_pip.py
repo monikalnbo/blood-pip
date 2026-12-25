@@ -93,6 +93,19 @@ class WireDependencyTests(unittest.TestCase):
             self.assertIn("deps: []", m.read_text(encoding="utf-8"))
             self.assertEqual(blood_pip.unwire_dependency(m, "gamma"), "not in package.blood")
 
+    def test_negative_malformed_manifest_and_missing_uninstall(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            bad = self._write_manifest(tmp, 'Package {\n    name: "broken"\n    deps: [\n')
+            with self.assertRaises(ValueError):
+                blood_pip.wire_dependency(bad, {"name": "alpha"}, "vendor/alpha")
+
+            valid = self._write_manifest(tmp, 'Package {\n    name: "app"\n}\n')
+            self.assertEqual(
+                blood_pip.main(["uninstall", "never_installed", "--target", str(tmp)]),
+                1,
+            )
+
 
 class LifecycleTests(unittest.TestCase):
     def _setup_env(self, root: Path) -> tuple[Path, Path]:

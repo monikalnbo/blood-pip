@@ -1,5 +1,5 @@
 {
-  "index_version": 3,
+  "index_version": 4,
   "packages": [
     {
       "name": "blood_kit",
@@ -9,6 +9,10 @@
       "path": "../blood-kit",
       "repo": "monikalnbo/blood-kit",
       "license": "APACHENC-1.0",
+      "entry_point": "https://github.com/monikalnbo/blood-kit/blob/main/json.blood",
+      "tested_blood_versions": ["0.0.21", "0.0.22"],
+      "verify_cmd": "blood test",
+      "host_responsibilities": "Pure library; host supplies clock/entropy/storage capabilities and must not use blood_kit.crypto for production security.",
       "blood_versions": {
         "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-kit" },
         "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-kit" }
@@ -22,6 +26,10 @@
       "path": "../blood-graphics",
       "repo": "monikalnbo/blood-graphics",
       "license": "APACHENC-1.0",
+      "entry_point": "https://github.com/monikalnbo/blood-graphics/blob/main/render.blood",
+      "tested_blood_versions": ["0.0.21", "0.0.22"],
+      "verify_cmd": "blood test",
+      "host_responsibilities": "Headless in-memory RGB framebuffer + PPM/OBJ export; host provides OS windowing, event loop, file writes, and real font shaping.",
       "blood_versions": {
         "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-graphics" },
         "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-graphics" }
@@ -35,6 +43,10 @@
       "path": "../blood-net",
       "repo": "monikalnbo/blood-net",
       "license": "APACHENC-1.0",
+      "entry_point": "https://github.com/monikalnbo/blood-net/blob/main/http.blood",
+      "tested_blood_versions": ["0.0.21", "0.0.22"],
+      "verify_cmd": "blood test",
+      "host_responsibilities": "Protocol codecs and loopback demo only; host must supply TLS, timeouts, auth headers, chunked/keep-alive transport, full Content-Length framing, and replay/rate protection.",
       "blood_versions": {
         "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-net" },
         "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-net" }
@@ -48,6 +60,10 @@
       "path": "../blood-agent",
       "repo": "monikalnbo/blood-agent",
       "license": "APACHENC-1.0",
+      "entry_point": "https://github.com/monikalnbo/blood-agent/blob/main/agent.blood",
+      "tested_blood_versions": ["0.0.21", "0.0.22"],
+      "verify_cmd": "blood test",
+      "host_responsibilities": "Pure state/loop skeletons; host must supply real LLM/embedding calls, tool side-effect sandboxing, clock/backoff sleeping, idempotency, persistence, and budget enforcement.",
       "blood_versions": {
         "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-agent" },
         "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-agent" }
