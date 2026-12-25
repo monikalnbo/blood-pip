@@ -1,5 +1,5 @@
 {
-  "index_version": 2,
+  "index_version": 3,
   "packages": [
     {
       "name": "blood_kit",
@@ -8,7 +8,11 @@
       "description": "General-purpose library: math/string/collections/json/time/random/log/crypto/schema/test/eval/trace by module",
       "path": "../blood-kit",
       "repo": "monikalnbo/blood-kit",
-      "license": "APACHENC-1.0"
+      "license": "APACHENC-1.0",
+      "blood_versions": {
+        "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-kit" },
+        "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-kit" }
+      }
     },
     {
       "name": "blood_graphics",
@@ -17,7 +21,11 @@
       "description": "Software graphics: render/model/ui by module",
       "path": "../blood-graphics",
       "repo": "monikalnbo/blood-graphics",
-      "license": "APACHENC-1.0"
+      "license": "APACHENC-1.0",
+      "blood_versions": {
+        "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-graphics" },
+        "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-graphics" }
+      }
     },
     {
       "name": "blood_net",
@@ -26,7 +34,11 @@
       "description": "Networking: http/mcp/llm protocol layers by module",
       "path": "../blood-net",
       "repo": "monikalnbo/blood-net",
-      "license": "APACHENC-1.0"
+      "license": "APACHENC-1.0",
+      "blood_versions": {
+        "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-net" },
+        "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-net" }
+      }
     },
     {
       "name": "blood_agent",
@@ -35,7 +47,11 @@
       "description": "Agent application layer: agent/tools/memory/rag/workflow by module",
       "path": "../blood-agent",
       "repo": "monikalnbo/blood-agent",
-      "license": "APACHENC-1.0"
+      "license": "APACHENC-1.0",
+      "blood_versions": {
+        "0.0.21": { "tag": "v0.1.0-blood0.0.21", "path": "../blood-agent" },
+        "0.0.22": { "tag": "v0.1.0-blood0.0.22", "path": "../blood-agent" }
+      }
     }
   ]
 }

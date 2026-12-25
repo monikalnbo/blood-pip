@@ -1,26 +1,67 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        blood: ["0.0.21", "0.0.22"]
+        blood: ["0.0.21", "0.0.22", "0.0.23"]
     name: smoke (blood ${{ matrix.blood }})
+    env:
+      BLOOD_CACHE_DIR: ${{ runner.temp }}/blood-cache-${{ matrix.blood }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - name: Run Python unit tests
+        run: python3 -m unittest -v test_blood_pip.py
       - name: Install Blood ${{ matrix.blood }}
         run: |
-          curl -fsSL -o blood.tar.gz https://github.com/anomalyco/blood/releases/download/v${{ matrix.blood }}/blood-${{ matrix.blood }}-linux-x86_64.tar.gz
+          curl -fsSL -o blood.tar.gz "https://github.com/anomalyco/blood/releases/download/v${{ matrix.blood }}/blood-${{ matrix.blood }}-linux-x86_64.tar.gz"
           mkdir -p "$HOME/.local/blood" && tar -xzf blood.tar.gz -C "$HOME/.local/blood"
           echo "$HOME/.local/blood" >> "$GITHUB_PATH"
       - run: blood --version
       - run: python3 blood_pip.py list
       - run: python3 blood_pip.py search kit
+      - run: python3 blood_pip.py info blood_kit
       - name: Install blood-kit into a scratch app and test it
+        run: |
+          git clone --depth 1 https://github.com/monikalnbo/blood-kit.git ../blood-kit
+          mkdir -p /tmp/app
+          printf 'Package {\n    name: "app"\n    version: "0.1.0"\n    entry: "app.main"\n}\n' > /tmp/app/package.blood
+          python3 blood_pip.py install blood_kit --target /tmp/app
+          python3 blood_pip.py verify --target /tmp/app
+          printf 'namespace app\n\npub fn main() -> i64 { blood_kit.math.clamp_f(2.0, 0.0, 1.0).to_i64() }\n' > /tmp/app/main.blood
+          cd /tmp/app && blood pkg update
+          blood test
+
+  canary:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    name: canary (blood latest)
+    env:
+      BLOOD_CACHE_DIR: ${{ runner.temp }}/blood-cache-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install latest Blood release
+        run: |
+          tag=$(curl -fsSL https://api.github.com/repos/anomalyco/blood/releases/latest | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])")
+          ver="${tag#v}"
+          echo "Testing upstream Blood release: $tag"
+          curl -fsSL -o blood.tar.gz "https://github.com/anomalyco/blood/releases/download/${tag}/blood-${ver}-linux-x86_64.tar.gz"
+          mkdir -p "$HOME/.local/blood" && tar -xzf blood.tar.gz -C "$HOME/.local/blood"
+          echo "$HOME/.local/blood" >> "$GITHUB_PATH"
+      - run: blood --version
+      - name: Install blood-kit and check against latest
         run: |
           git clone --depth 1 https://github.com/monikalnbo/blood-kit.git ../blood-kit
           mkdir -p /tmp/app
@@ -28,4 +69,5 @@ jobs:
           python3 blood_pip.py install blood_kit --target /tmp/app
           printf 'namespace app\n\npub fn main() -> i64 { blood_kit.math.clamp_f(2.0, 0.0, 1.0).to_i64() }\n' > /tmp/app/main.blood
           cd /tmp/app && blood pkg update
+          blood check
           blood test
