@@ -3,7 +3,7 @@
 English | [简体中文](README.zh-CN.md)
 
 A pip-shaped package manager for [Blood](https://github.com/anomalyco/blood)
-ecosystem packages (**minimum Blood version: 0.0.21**; tested 0.0.21 / 0.0.22, pre-alpha).
+ecosystem packages (**minimum Blood version: 0.0.21**; tested 0.0.21 / 0.0.22 / 0.0.23, pre-alpha).
 
 ## Blood version compatibility
 
@@ -14,13 +14,14 @@ Pick the package build that matches your Blood toolchain:
 |---|---|---|
 | 0.0.21 | [v0.1.0-blood0.0.21](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.21) | ✅ tested ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
 | 0.0.22 | [v0.1.0-blood0.0.22](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.22) | ✅ tested ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
+| 0.0.23 | [v0.1.0-blood0.0.23](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.23) | ✅ tested ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
 
 ## Quick verification & boundary contract
 
 | Item | Value |
 |---|---|
 | **Entry point** | [`blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/blood_pip.py) (index: [`index.json`](https://github.com/monikalnbo/blood-pip/blob/main/index.json)) |
-| **Verified compiler** | Blood `0.0.21`, `0.0.22` (`0.0.23` + `latest` canary configured in CI) |
+| **Verified compiler** | Blood `0.0.21`, `0.0.22`, `0.0.23` (+ `latest` canary in CI) |
 | **One-command check** | `python3 -m unittest -v test_blood_pip.py` |
 | **Negative fixtures** | [`test_blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/test_blood_pip.py): SHA-256 mismatch rejection, tampered `vendor/` detection (`verify`), unsupported `--blood-version 0.9.99`, malformed `package.blood`, commented-out `Dep` false-positive, and missing `uninstall` |
 
@@ -87,7 +88,7 @@ do not post payment details in PRs or issues.
   no lockfile beyond what Blood itself writes. Install replaces any
   existing `vendor/<folder>` copy.
 - Targets must already be a Blood package (`blood new` first).
-- Blood is pre-alpha; the `workspace.blood` wiring is verified on 0.0.21 and 0.0.22 (CI matrix); it follows the
+- Blood is pre-alpha; the `workspace.blood` wiring is verified on 0.0.21, 0.0.22 and 0.0.23 (CI matrix); it follows the
   path-dependency rules and may need updates per release.
 
 ## Roadmap

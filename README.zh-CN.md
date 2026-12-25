@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（**最低 Blood 版本：0.0.21**；已测 0.0.21 / 0.0.22，pre-alpha）。
+给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（**最低 Blood 版本：0.0.21**；已测 0.0.21 / 0.0.22 / 0.0.23，pre-alpha）。
 
 ## Blood 版本对照表
 
@@ -13,6 +13,7 @@
 |---|---|---|
 | 0.0.21 | [v0.1.0-blood0.0.21](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.21) | ✅ 已实测（[CI](https://github.com/monikalnbo/blood-pip/actions)） |
 | 0.0.22 | [v0.1.0-blood0.0.22](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.22) | ✅ 已实测（[CI](https://github.com/monikalnbo/blood-pip/actions)） |
+| 0.0.23 | [v0.1.0-blood0.0.23](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.23) | ✅ 已实测 ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
 
 ## 快速验证与宿主边界
 
@@ -72,7 +73,7 @@ blood-agent、blood-pip）累计提交满 3 个 PR，只有通过 CI 且被合�
 
 - 只有本地索引：无远程仓库协议、无版本求解、无 Blood 之外的 lockfile。安装会替换已有的 `vendor/<目录>` 副本。
 - 目标必须已经是 Blood 包（先 `blood new`）。
-- Blood 是 pre-alpha；`workspace.blood` 接线已在 0.0.21 与 0.0.22（CI 矩阵）验证，按其 path 依赖规则，每个版本可能需要更新。
+- Blood 是 pre-alpha；`workspace.blood` 接线已在 0.0.21、0.0.22 与 0.0.23（CI 矩阵）验证，按其 path 依赖规则，每个版本可能需要更新。
 
 ## 路线图
 
