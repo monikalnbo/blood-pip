@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（Blood 0.0.21 / 0.0.22，pre-alpha）。
+给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（**最低 Blood 版本：0.0.21**；已测 0.0.21 / 0.0.22，pre-alpha）。
 
 Blood 没有中心仓库：`blood pkg add github:owner/repo@tag` 从 Git 拉包。blood-pip 补本地/vendored 工作流：本地索引、一行命令装进 `vendor/`、自动接线 `package.blood` + `workspace.blood`（Blood 的 path 依赖必须是 workspace 成员，blood-pip 会一并设置）。
 

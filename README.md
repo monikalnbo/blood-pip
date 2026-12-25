@@ -3,7 +3,7 @@
 English | [简体中文](README.zh-CN.md)
 
 A pip-shaped package manager for [Blood](https://github.com/anomalyco/blood)
-ecosystem packages (Blood 0.0.21 / 0.0.22, pre-alpha).
+ecosystem packages (**minimum Blood version: 0.0.21**; tested 0.0.21 / 0.0.22, pre-alpha).
 
 Blood has no central registry: `blood pkg add github:owner/repo@tag`
 fetches from Git. blood-pip fills the local/vendored workflow gap —
