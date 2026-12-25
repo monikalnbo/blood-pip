@@ -5,6 +5,17 @@ English | [简体中文](README.zh-CN.md)
 A pip-shaped package manager for [Blood](https://github.com/anomalyco/blood)
 ecosystem packages (**minimum Blood version: 0.0.21**; tested 0.0.21 / 0.0.22, pre-alpha).
 
+## Blood version compatibility
+
+Like Minecraft mods, each Blood version gets its own adapted release.
+Pick the package build that matches your Blood toolchain:
+
+| Blood version | Package release | Status |
+|---|---|---|
+| 0.0.21 | [v0.1.0-blood0.0.21](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.21) | ✅ tested ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
+| 0.0.22 | [v0.1.0-blood0.0.22](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.22) | ✅ tested ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
+
+
 Blood has no central registry: `blood pkg add github:owner/repo@tag`
 fetches from Git. blood-pip fills the local/vendored workflow gap —
 a local index, one-command install into `vendor/`, and automatic
