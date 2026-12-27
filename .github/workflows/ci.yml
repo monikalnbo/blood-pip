@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        blood: ["0.0.21", "0.0.22", "0.0.23"]
+        blood: ["0.0.21", "0.0.22", "0.0.23", "0.0.24"]
     name: smoke (blood ${{ matrix.blood }})
     steps:
       - uses: actions/checkout@v4
