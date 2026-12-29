@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（**最低 Blood 版本：0.0.21**；已测 0.0.21 / 0.0.22 / 0.0.23 / 0.0.24，pre-alpha）。
+给 [Blood](https://github.com/anomalyco/blood) 生态包用的 pip 式包管理器（**最低 Blood 版本：0.0.21**；已测 0.0.21 / 0.0.22 / 0.0.23 / 0.0.24 / 0.0.25，pre-alpha）。
 
 ## Blood 版本对照表
 
@@ -15,13 +15,14 @@
 | 0.0.22 | [v0.1.0-blood0.0.22](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.22) | ✅ 已实测（[CI](https://github.com/monikalnbo/blood-pip/actions)） |
 | 0.0.23 | [v0.1.0-blood0.0.23](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.23) | ✅ 已实测 ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
 | 0.0.24 | [v0.1.0-blood0.0.24](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.24) | ✅ 已实测 ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
+| 0.0.25 | [v0.1.0-blood0.0.25](https://github.com/monikalnbo/blood-pip/releases/tag/v0.1.0-blood0.0.25) | ✅ 已实测 ([CI](https://github.com/monikalnbo/blood-pip/actions)) |
 
 ## 快速验证与宿主边界
 
 | 项目 | 说明 |
 |---|---|
 | **核心入口（Entry point）** | [`blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/blood_pip.py)（索引：[`index.json`](https://github.com/monikalnbo/blood-pip/blob/main/index.json)） |
-| **已测编译器版本** | Blood `0.0.21`、`0.0.22`、`0.0.23`、`0.0.24`（CI 矩阵 + 每日 `latest` canary） |
+| **已测编译器版本** | Blood `0.0.21`、`0.0.22`、`0.0.23`、`0.0.24`、`0.0.25`（CI 矩阵 + 每日 `latest` canary） |
 | **一条命令验证** | `python3 -m unittest -v test_blood_pip.py` |
 | **负例测试（Negative fixtures）** | [`test_blood_pip.py`](https://github.com/monikalnbo/blood-pip/blob/main/test_blood_pip.py)：SHA-256 不匹配拒绝、`vendor/` 篡改检测（`verify`）、不支持的 `--blood-version 0.9.99`、损坏的 `package.blood`、注释里的 `Dep` 防误判、卸载不存在的包 |
 
@@ -74,7 +75,7 @@ blood-agent、blood-pip）累计提交满 3 个 PR，只有通过 CI 且被合�
 
 - 只有本地索引：无远程仓库协议、无版本求解、无 Blood 之外的 lockfile。安装会替换已有的 `vendor/<目录>` 副本。
 - 目标必须已经是 Blood 包（先 `blood new`）。
-- Blood 是 pre-alpha；`workspace.blood` 接线已在 0.0.21、0.0.22、0.0.23 与 0.0.24（CI 矩阵）验证，按其 path 依赖规则，每个版本可能需要更新。
+- Blood 是 pre-alpha；`workspace.blood` 接线已在 0.0.21、0.0.22、0.0.23、0.0.24 与 0.0.25（CI 矩阵）验证，按其 path 依赖规则，每个版本可能需要更新。
 
 ## 路线图
 
